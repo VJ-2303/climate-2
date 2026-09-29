@@ -163,6 +163,7 @@ async def add_cache_headers(request, call_next):
 
 # Mount static web frontend files
 app.mount("/static", StaticFiles(directory=WEB_DIR, check_dir=False), name="static")
+app.mount("/img", StaticFiles(directory=WEB_DIR / "img", check_dir=False), name="img")
 
 
 def geojson_response(path: Path) -> FileResponse:
@@ -193,6 +194,16 @@ def public_view() -> FileResponse:
     if not public_path.is_file():
         raise HTTPException(status_code=404, detail="Public portal HTML not found")
     return FileResponse(public_path, media_type="text/html")
+
+
+@app.get("/presentation")
+@app.get("/pitch")
+def presentation_view() -> FileResponse:
+    """Serves the interactive pitch presentation deck player."""
+    pres_path = WEB_DIR / "presentation.html"
+    if not pres_path.is_file():
+        raise HTTPException(status_code=404, detail="Presentation HTML not found")
+    return FileResponse(pres_path, media_type="text/html")
 
 
 @app.post("/api/alerts/dispatch")

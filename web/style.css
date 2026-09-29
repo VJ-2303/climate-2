@@ -3362,58 +3362,438 @@ body.citizen-openweather-body {
   white-space: nowrap;
 }
 
-/* Responsive Rules for OpenWeather Layout */
+/* ==========================================================================
+   Responsive Ergonomics for Citizen Portal (OpenWeather Meteorological Theme)
+   ========================================================================== */
+
 @media (max-width: 1024px) {
   .ow-upper-grid {
     grid-template-columns: 1fr;
+    gap: 18px;
   }
   .ow-bottom-grid {
     grid-template-columns: 1fr;
+    gap: 18px;
   }
 }
 
 @media (max-width: 768px) {
+  /* Prevent horizontal viewport shifting */
+  html.citizen-openweather-html,
+  body.citizen-openweather-body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Responsive Multi-Tier Topbar */
   .ow-topbar {
-    padding: 0 14px;
+    height: auto;
+    min-height: 56px;
+    padding: 10px 14px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 1100;
   }
   .ow-nav-links {
     display: none;
   }
-  .ow-search-wrapper {
-    width: 180px;
+
+  .ow-brand {
+    gap: 8px;
+    max-width: calc(100% - 190px);
   }
+  .ow-brand-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+  .ow-brand-title {
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+  .ow-brand-sub {
+    font-size: 0.68rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+  }
+
+  .ow-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  /* Compact button ergonomics on touch devices */
+  .ow-btn-refresh,
+  .ow-btn-locate,
+  .ow-btn-officer {
+    padding: 7px 11px;
+    font-size: 0.76rem;
+    gap: 5px;
+    border-radius: 16px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Search input smoothly takes full width on secondary tier */
+  .ow-search-wrapper {
+    width: 100%;
+    order: 3;
+    margin-top: 2px;
+  }
+  .ow-search-input {
+    width: 100%;
+    height: 40px;
+    font-size: 16px; /* Prevents auto-zoom on iOS Safari */
+    padding: 0 42px 0 14px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+  }
+  .ow-search-input::placeholder {
+    color: #64748b;
+    font-size: 0.84rem;
+  }
+  .ow-search-btn {
+    width: 38px;
+    height: 38px;
+    right: 2px;
+  }
+
+  /* Main Container */
   .ow-portal-container {
-    padding: 16px 12px 60px;
+    padding: 14px 12px 64px;
     gap: 16px;
+  }
+
+  /* Quick Neighborhood Chips */
+  .ow-chips-bar {
+    padding: 2px 0 6px;
+    gap: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ow-chip {
+    padding: 6px 12px;
+    font-size: 0.76rem;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Cards */
+  .ow-white-card {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  /* Sky Header Banner */
+  .ow-sky-banner {
+    padding: 16px 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .ow-location-title {
+    font-size: 1.05rem;
+  }
+  .ow-location-sub {
+    font-size: 0.72rem;
+  }
+  .ow-time-badge {
+    font-size: 0.70rem;
+    padding: 2px 7px;
+  }
+  .ow-big-temp {
+    font-size: 3rem;
+  }
+  .ow-cond-title {
+    font-size: 0.90rem;
+  }
+  .ow-cond-feels {
+    font-size: 0.74rem;
+  }
+
+  /* Hourly Forecast Card */
+  .ow-card-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ow-card-title {
+    font-size: 0.98rem;
+  }
+  .ow-danger-pill {
+    font-size: 0.66rem;
+    padding: 2px 8px;
+  }
+  .ow-hourly-chart-box {
+    height: 115px;
+    padding: 8px 10px 4px;
+  }
+  .ow-chart-legend-row {
+    font-size: 0.64rem;
   }
   .ow-hourly-scrubber {
     overflow-x: auto;
     display: flex;
     gap: 8px;
-    padding-bottom: 4px;
+    padding: 4px 2px 8px;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .ow-hourly-scrubber::-webkit-scrollbar {
+    display: none;
   }
   .ow-hourly-item {
-    min-width: 65px;
+    min-width: 68px;
     flex-shrink: 0;
+    scroll-snap-align: start;
+    padding: 8px 4px;
   }
+
+  /* Map Card & Container */
+  .ow-map-card {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+  .ow-map-container {
+    height: 380px;
+    border-radius: 12px;
+  }
+
+  /* Leaflet Controls Ergonomics */
+  .leaflet-control-attribution {
+    display: none !important;
+  }
+  .leaflet-bottom.leaflet-right {
+    bottom: 95px !important;
+    right: 8px !important;
+  }
+
+  /* Map Controls: Stack neatly on right without overlapping */
+  .map-quick-controls {
+    top: 10px !important;
+    right: 10px !important;
+  }
+  .map-btn {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .btn-my-location {
+    top: 50px !important;
+    bottom: auto !important;
+    right: 10px !important;
+    padding: 6px 12px !important;
+    font-size: 0.74rem !important;
+    border-radius: 18px !important;
+    min-height: 34px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  /* Map Bottom Floating Widget */
   .ow-map-floating-widget {
-    bottom: 12px;
-    left: 12px;
-    right: 12px;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    align-items: stretch;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+  .ow-widget-title {
+    font-size: 0.72rem;
+  }
+  .ow-widget-timeline {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    width: 100%;
+  }
+  .ow-time-step {
+    flex: 1;
+  }
+  .ow-step-bar {
+    width: 100%;
+    height: 5px;
+  }
+  .ow-step-label {
+    font-size: 0.58rem;
   }
   .ow-widget-legend {
     border-left: none;
+    border-top: 1px solid #f1f5f9;
     padding-left: 0;
-    border-top: 1px solid #e2e8f0;
     padding-top: 6px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
     width: 100%;
-    flex-direction: row;
-    justify-content: space-between;
+  }
+  .ow-legend-item {
+    font-size: 0.60rem;
+    gap: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ow-swatch {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+  }
+
+  /* Action Checklist & Cool Spots */
+  .ow-action-item {
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    gap: 8px;
+  }
+  .ow-action-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .ow-spot-card {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .ow-spot-name {
+    font-size: 0.80rem;
+  }
+  .ow-spot-desc {
+    font-size: 0.70rem;
+  }
+  .ow-spot-distance {
+    font-size: 0.74rem;
   }
 }
+
+/* Specific compact phone adjustments (<= 540px) */
+@media (max-width: 540px) {
+  /* Hide the subtitle in brand to avoid clutter */
+  .ow-brand-sub {
+    display: none;
+  }
+
+  /* Metric Pills: 2 columns is clean, spacious, and legible */
+  .ow-metric-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .ow-metric-pill {
+    padding: 10px 8px;
+  }
+  .ow-pill-header {
+    font-size: 0.65rem;
+  }
+  .ow-pill-val {
+    font-size: 0.95rem;
+  }
+
+  /* Hide button text labels on extra-compact screens, preserve SVG icons & Tamil badge */
+  .ow-btn-refresh span.btn-text-label,
+  .ow-btn-locate span.btn-text-label,
+  .ow-btn-officer span.btn-text-label {
+    display: none;
+  }
+  .ow-btn-refresh,
+  .ow-btn-locate,
+  .ow-btn-officer {
+    padding: 7px 10px;
+    min-width: 36px;
+  }
+  /* Keep Tamil button text clearly visible */
+  #lang-toggle-text {
+    display: inline-block !important;
+    font-size: 0.80rem;
+    font-weight: 700;
+  }
+
+  /* Hourly Chart legend stack */
+  .ow-chart-legend-row {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.62rem;
+  }
+
+  /* Map Container slightly more compact for thumb ergonomics */
+  .ow-map-container {
+    height: 350px;
+  }
+
+  .ow-map-card > div:first-child {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .basemap-toggle-panel {
+    align-self: flex-start;
+  }
+
+  /* Legend items on very small screen */
+  .ow-widget-legend {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 8px;
+  }
+
+  /* Cool spot cards wrap nicely if needed */
+  .ow-spot-card {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ow-spot-distance {
+    margin-left: auto;
+  }
+}
+
+/* Extra small screens (<= 380px, e.g. iPhone SE, Galaxy Fold outer screen) */
+@media (max-width: 380px) {
+  .ow-topbar {
+    padding: 8px 10px 10px;
+  }
+  .ow-portal-container {
+    padding: 10px 8px 50px;
+    gap: 12px;
+  }
+  .ow-white-card,
+  .ow-map-card {
+    padding: 14px 10px;
+    border-radius: 14px;
+  }
+  .ow-sky-banner {
+    padding: 12px 10px;
+  }
+  .ow-big-temp {
+    font-size: 2.5rem;
+  }
+  .ow-metric-pill {
+    padding: 8px 6px;
+  }
+  .ow-pill-header {
+    font-size: 0.60rem;
+  }
+  .ow-pill-val {
+    font-size: 0.88rem;
+  }
+  .ow-map-container {
+    height: 320px;
+  }
+}
+
 
 /* ==========================================================================
    Administrative Facilities Directory & Command Panel Styles
