@@ -32,7 +32,7 @@ def calculate_wbgt(temp_c: float, humidity_pct: float) -> float:
     
     # Vapor pressure in hPa
     e = (rh / 100.0) * 6.105 * math.exp((17.27 * t) / (237.7 + t))
-    wbgt = 0.567 * t + 0.393 * e + 3.94
+    wbgt = 0.567 * t + 0.393 * e - 3.94
     return round(wbgt, 2)
 
 def estimate_globe_temperature(ta_celsius: float, direct_radiation: float, wind_speed: float) -> float:
