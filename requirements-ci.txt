@@ -1,0 +1,12 @@
+# Slim dependencies for CI (API + scoring export + test suite)
+# Avoids heavy offline-training ML packages (torch, torch-geometric, xgboost, rasterio).
+fastapi>=0.100.0
+uvicorn>=0.22.0
+pydantic>=2.0.0
+geopandas>=0.14.0
+numpy>=1.24.0
+pandas>=2.0.0
+twilio>=9.0.0
+python-dotenv>=1.0.0
+httpx>=0.28.1
+pytest>=8.0.0
